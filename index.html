@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>سؤال مهم 👀</title>
+
+  <style>
+    body {
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes-button {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .no-button {
+      background-color: #f44336;
+      color: white;
+    }
+
+    img {
+      width: 280px;
+      border-radius: 15px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">💕Agree to be my Valentine💕</h1>
+
+  <div class="buttons">
+    <button class="yes-button" onclick="handleYesClick()">YES 😍</button>
+    <button class="no-button" onclick="handleNoClick()">NO 🙄</button>
+  </div>
+
+  <script>
+    const messages = [
+    "Are you sure? 🤨"
+    , "Think again 🥺",
+     "Last chance 😅",
+      "I'll be upset with you 💔",
+       "Okay, fine then 😭"
+    ];
+
+    let messageIndex = 0;
+
+    function handleNoClick() {
+      const noButton = document.querySelector(".no-button");
+      const yesButton = document.querySelector(".yes-button");
+
+      noButton.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const currentSize = parseFloat(
+        window.getComputedStyle(yesButton).fontSize
+      );
+
+      yesButton.style.fontSize = `${currentSize * 1.4}px`;
+    }
+
+    function handleYesClick() {
+      document.body.innerHTML = `
+        <h1>كنت عارف 😍❤️</h1>
+        <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+        <p style="font-size:22px">أحلى YES في الدنيا 💕</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
